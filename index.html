@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectrum — IB DP Chemistry Year 1 Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14231f;
+  --ink-soft:#4a5f59;
+  --paper:#eef1ec;
+  --card:#ffffff;
+  --grid:#d3ddd6;
+  --violet:#6d3bd6;
+  --cyan:#0091a8;
+  --crimson:#d8283c;
+  --amber:#e0900d;
+  --green:#1c8a4e;
+  --shadow:4px 4px 0 var(--ink);
+  --shadow-sm:3px 3px 0 var(--ink);
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.display{font-family:"Bricolage Grotesque","Bricolage Grotesque Fallback",Georgia,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-0.02em;margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--violet);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 80px}
+.screen{display:none;animation:pop .28s ease}
+.screen.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- masthead ---------- */
+.masthead{border:2px solid var(--ink);background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:26px 24px 22px;margin-bottom:22px;position:relative;overflow:hidden}
+.masthead h1{font-size:clamp(34px,7vw,60px)}
+.masthead p{margin:10px 0 0;max-width:60ch;color:var(--ink-soft)}
+.spectrum-strip{display:flex;height:14px;margin:-26px -24px 20px;border-bottom:2px solid var(--ink)}
+.spectrum-strip span{flex:1}
+.tagline{font-size:15px}
+.credit{margin-top:14px;font-size:13px;color:var(--ink-soft)}
+
+/* ---------- generic card ---------- */
+.card{border:2px solid var(--ink);background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
+.card h2{font-size:22px;margin-bottom:6px}
+.card h3{font-size:17px}
+.muted{color:var(--ink-soft);font-size:14px}
+
+/* ---------- topic chooser ---------- */
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+.topic{position:relative}
+.topic input{position:absolute;opacity:0;width:1px;height:1px}
+.topic label{display:block;border:2px solid var(--ink);border-radius:12px;padding:13px 14px 13px 46px;background:var(--card);cursor:pointer;transition:transform .12s,box-shadow .12s;position:relative}
+.topic label:hover{transform:translate(-1px,-1px);box-shadow:var(--shadow-sm)}
+.topic label::before{content:"";position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;border:2px solid var(--ink);border-radius:5px;background:var(--card)}
+.topic input:checked + label{box-shadow:var(--shadow-sm);transform:translate(-1px,-1px)}
+.topic input:checked + label::before{background:var(--ink)}
+.topic input:checked + label::after{content:"✓";position:absolute;left:18px;top:50%;transform:translateY(-58%);color:#fff;font-weight:700;font-size:14px}
+.topic input:focus-visible + label{outline:3px solid var(--violet);outline-offset:2px}
+.topic .code{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:12px;padding:2px 7px;border-radius:20px;color:#fff;display:inline-block;margin-bottom:4px}
+.topic .name{display:block;font-weight:600;font-size:15px}
+.topic .n{display:block;font-size:12.5px;color:var(--ink-soft)}
+.c-s1{background:var(--violet)} .c-s21{background:var(--cyan)} .c-s23{background:var(--green)}
+.c-s31{background:var(--amber)} .c-r21{background:var(--crimson)}
+
+.opts-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.pill-set{display:flex;border:2px solid var(--ink);border-radius:30px;overflow:hidden}
+.pill-set button{border:0;background:var(--card);padding:8px 15px;font-weight:600;border-right:2px solid var(--ink)}
+.pill-set button:last-child{border-right:0}
+.pill-set button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+.btn{border:2px solid var(--ink);background:var(--card);border-radius:30px;padding:12px 22px;font-weight:700;box-shadow:var(--shadow-sm);transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn-go{background:var(--ink);color:#fff;font-size:17px;padding:14px 30px}
+.btn-ghost{box-shadow:none;padding:9px 16px;font-weight:600;font-size:14px}
+.btn-ghost:hover{box-shadow:var(--shadow-sm)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+
+/* ---------- quiz HUD ---------- */
+.hud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:2px solid var(--ink);background:var(--card);border-radius:var(--r);padding:10px 14px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+.hud-stats{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.stat{font-size:13px;color:var(--ink-soft);white-space:nowrap}
+.stat b{display:block;font-size:19px;color:var(--ink);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;line-height:1.1}
+.streak-live b{color:var(--crimson)}
+.hearts{letter-spacing:2px;font-size:17px}
+
+/* signature: spectral emission progress */
+.spectro{border:2px solid var(--ink);border-radius:10px;background:#101a18;height:34px;display:flex;gap:2px;padding:4px;margin-bottom:18px;overflow:hidden}
+.line{flex:1;border-radius:2px;background:#2b3a37;transition:background .35s,box-shadow .35s}
+.line.hit{background:var(--cyan);box-shadow:0 0 9px var(--cyan)}
+.line.miss{background:var(--crimson);box-shadow:0 0 9px var(--crimson)}
+.line.now{background:#7d8e8a;animation:blip 1.1s infinite}
+@keyframes blip{0%,100%{opacity:.45}50%{opacity:1}}
+
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#fff;padding:3px 9px;border-radius:20px;font-weight:500}
+.timer{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:14px;border:2px solid var(--ink);border-radius:20px;padding:2px 12px}
+.timer.low{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+.qtext{font-size:clamp(18px,2.5vw,23px);font-family:"Bricolage Grotesque",sans-serif;font-weight:600;line-height:1.3;margin:0 0 18px}
+.answers{display:grid;gap:10px}
+.ans{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--ink);background:var(--card);border-radius:12px;padding:13px 15px;font-size:16px;transition:transform .1s,box-shadow .1s,background .2s}
+.ans:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:var(--shadow-sm)}
+.ans .k{font-family:"IBM Plex Mono",monospace;font-weight:500;border:2px solid var(--ink);border-radius:6px;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center;font-size:13px}
+.ans.right{background:#dff4e6;border-color:var(--green)}
+.ans.right .k{background:var(--green);color:#fff;border-color:var(--green)}
+.ans.wrong{background:#fde3e6;border-color:var(--crimson)}
+.ans.wrong .k{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+.ans.gone{opacity:.25;text-decoration:line-through}
+.ans:disabled{cursor:default}
+
+.feedback{border:2px solid var(--ink);border-radius:12px;padding:14px 16px;margin-top:16px;background:#f7f9f6;animation:pop .25s ease}
+.feedback .verdict{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px;margin-bottom:4px}
+.feedback.ok .verdict{color:var(--green)} .feedback.no .verdict{color:var(--crimson)}
+.feedback p{margin:0;font-size:15px}
+.hintbox{border:2px dashed var(--amber);background:#fdf5e4;border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:30px;padding:11px 22px;font-weight:600;box-shadow:var(--shadow-sm);z-index:60;animation:pop .25s ease;max-width:90vw;text-align:center}
+
+/* ---------- results ---------- */
+.rank{text-align:center;padding:26px 20px}
+.rank .sym{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:74px;line-height:1;border:3px solid var(--ink);border-radius:16px;display:inline-block;padding:14px 24px 18px;box-shadow:var(--shadow);position:relative}
+.rank .sym small{position:absolute;top:8px;left:12px;font-size:15px;font-weight:600}
+.rank .sym em{position:absolute;bottom:8px;right:12px;font-size:14px;font-style:normal;font-weight:600}
+.rank h2{font-size:clamp(26px,5vw,40px);margin-top:18px}
+.scoreline{font-size:19px;margin-top:8px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.badge{border:2px solid var(--ink);border-radius:30px;padding:7px 15px;font-weight:600;font-size:14px;background:#fff8e2;box-shadow:var(--shadow-sm)}
+.review{border-top:2px dashed var(--grid);padding-top:14px;margin-top:8px}
+.rv{border-left:5px solid var(--crimson);padding:9px 0 9px 13px;margin-bottom:14px}
+.rv.ok{border-left-color:var(--green)}
+.rv .q{font-weight:600;font-size:15px}
+.rv .a{font-size:14px;color:var(--ink-soft);margin-top:3px}
+
+/* ---------- extended response ---------- */
+.eq-list{display:grid;gap:12px;margin-top:14px}
+.eq-item{display:flex;justify-content:space-between;gap:12px;align-items:center;border:2px solid var(--ink);border-radius:12px;padding:13px 15px;background:var(--card);text-align:left;width:100%}
+.eq-item:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-sm)}
+.eq-item .t{font-weight:600}
+.eq-item .m{font-family:"IBM Plex Mono",monospace;font-size:13px;white-space:nowrap}
+.stem{background:#f7f9f6;border:2px solid var(--grid);border-radius:12px;padding:14px 16px;margin-bottom:18px;font-size:15.5px}
+.stem table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px}
+.stem th,.stem td{border:1px solid var(--ink);padding:6px 9px;text-align:left}
+.stem th{background:#e7ece6}
+.part{border-top:2px dashed var(--grid);padding-top:16px;margin-top:16px}
+.part:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.part-q{font-weight:600;font-size:16.5px;display:flex;gap:10px;justify-content:space-between;align-items:baseline}
+.part-q .mk{font-family:"IBM Plex Mono",monospace;font-size:13px;border:2px solid var(--ink);border-radius:20px;padding:1px 10px;white-space:nowrap}
+textarea{width:100%;min-height:110px;border:2px solid var(--ink);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:15px;margin-top:10px;background:#fffef9;resize:vertical}
+.ms{margin-top:12px;border:2px solid var(--green);border-radius:10px;background:#f0f9f3;padding:12px 14px}
+.ms h4{margin:0 0 8px;font-size:14px;font-family:"IBM Plex Mono",monospace;font-weight:500}
+.ms label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:15px;cursor:pointer}
+.ms input{margin-top:5px;width:17px;height:17px;accent-color:var(--green);flex:0 0 auto}
+.ms .tally{margin-top:9px;font-weight:700;font-family:"Bricolage Grotesque",sans-serif;font-size:17px}
+
+.factbox{border:2px solid var(--violet);background:#f3eefe;border-radius:12px;padding:12px 15px;margin-bottom:16px;font-size:15px}
+.factbox b{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:500;color:var(--violet);display:block;margin-bottom:3px}
+
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.foot{text-align:center;font-size:13px;color:var(--ink-soft);margin-top:30px}
+.nowrap{white-space:nowrap}
+
+@media print{
+  body{background:#fff}
+  .noprint,.masthead,.hud,.spectro{display:none!important}
+  .card{box-shadow:none;page-break-inside:avoid}
+  .screen{display:block!important}
+}
+@media (max-width:520px){
+  .wrap{padding:14px 12px 60px}
+  .hud-stats{gap:12px}
+  .rank .sym{font-size:56px}
+}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+
+<!-- ================= HOME ================= -->
+<section id="screen-home" class="screen on">
+  <div class="masthead">
+    <div class="spectrum-strip" aria-hidden="true">
+      <span style="background:#6d3bd6"></span><span style="background:#3b5bd6"></span>
+      <span style="background:#0091a8"></span><span style="background:#1c8a4e"></span>
+      <span style="background:#e0900d"></span><span style="background:#d8283c"></span>
+    </div>
+    <h1>Spectrum</h1>
+    <p class="tagline">A quiz for IB DP Chemistry Year 1 — the particulate model, ionic and metallic bonding, periodicity, and the amount of chemical change. Answer fast, keep your chain reaction alive, then try the long-response papers.</p>
+    <p class="credit">Grade 11 · Structure 1, S2.1, S2.3, S3.1, R2.1 · 2023 syllabus</p>
+  </div>
+
+  <div class="card">
+    <h2>Pick your topics</h2>
+    <p class="muted">Choose one or more. Questions are shuffled together.</p>
+    <div class="topic-grid" id="topicGrid"></div>
+    <div class="opts-row">
+      <div>
+        <div class="muted" style="margin-bottom:5px">How many questions</div>
+        <div class="pill-set" id="lenSet" role="group" aria-label="Number of questions">
+          <button data-len="8" aria-pressed="false">8</button>
+          <button data-len="15" aria-pressed="true">15</button>
+          <button data-len="25" aria-pressed="false">25</button>
+          <button data-len="999" aria-pressed="false">All</button>
+        </div>
+      </div>
+      <div>
+        <div class="muted" style="margin-bottom:5px">Timer</div>
+        <div class="pill-set" id="timeSet" role="group" aria-label="Timer setting">
+          <button data-time="0" aria-pressed="false">Off</button>
+          <button data-time="45" aria-pressed="true">45s</button>
+          <button data-time="25" aria-pressed="false">25s</button>
+        </div>
+      </div>
+      <div>
+        <div class="muted" style="margin-bottom:5px">Sound</div>
+        <div class="pill-set" id="soundSet" role="group" aria-label="Sound setting">
+          <button data-snd="1" aria-pressed="true">On</button>
+          <button data-snd="0" aria-pressed="false">Off</button>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-go" id="startBtn">Start the quiz</button>
+      <button class="btn btn-ghost" id="toExtBtn">Go to extended response</button>
+    </div>
+    <p class="muted" style="margin-top:12px">You have three flasks. Lose one for each wrong answer or timeout — at zero the round ends. Keys 1–4 or A–D also select answers.</p>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="screen-quiz" class="screen">
+  <div class="hud">
+    <div class="hud-stats">
+      <div class="stat">Score<b id="hudScore">0</b></div>
+      <div class="stat streak-live">Chain<b id="hudStreak">0×</b></div>
+      <div class="stat">Question<b id="hudQ">1/15</b></div>
+    </div>
+    <div class="hud-stats">
+      <div class="stat">Flasks<b class="hearts" id="hudLives">🧪🧪🧪</b></div>
+      <button class="btn btn-ghost noprint" id="quitBtn">End round</button>
+    </div>
+  </div>
+  <div class="spectro" id="spectro" aria-hidden="true"></div>
+  <div id="factSlot"></div>
+  <div class="card">
+    <div class="qhead">
+      <span class="tag" id="qTag">S1</span>
+      <span class="timer" id="qTimer">45s</span>
+    </div>
+    <p class="qtext" id="qText"></p>
+    <div class="answers" id="answers"></div>
+    <div id="hintSlot"></div>
+    <div id="fbSlot"></div>
+    <div class="btn-row noprint" id="lifelineRow">
+      <button class="btn btn-ghost" id="hintBtn">Hint (−30)</button>
+      <button class="btn btn-ghost" id="fiftyBtn">Cut two (−50)</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="screen-result" class="screen">
+  <div class="card rank">
+    <div class="sym" id="rankSym"><small id="rankZ"></small>Au<em id="rankM"></em></div>
+    <h2 id="rankTitle">Noble performance</h2>
+    <p class="scoreline" id="rankLine"></p>
+    <div class="badges" id="badgeSlot" style="justify-content:center"></div>
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn btn-go" id="againBtn">Play again</button>
+      <button class="btn btn-ghost" id="extFromResult">Try extended response</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Question review</h2>
+    <p class="muted">Everything you saw, with the reasoning.</p>
+    <div class="review" id="reviewSlot"></div>
+  </div>
+</section>
+
+<!-- ================= EXTENDED ================= -->
+<section id="screen-ext" class="screen">
+  <div class="card">
+    <div class="qhead">
+      <h2>Extended response</h2>
+      <button class="btn btn-ghost noprint" id="extHome">Back to start</button>
+    </div>
+    <p class="muted">Paper 2 style. Write your answer, then open the mark scheme and tick each point you actually made — the marks add themselves up.</p>
+    <div class="eq-list" id="extList"></div>
+  </div>
+  <div id="extBody"></div>
+</section>
+
+<p class="foot noprint">Built for Fountainhead School · IB DP Chemistry · <span class="nowrap">first assessment 2025</span></p>
+</div>
+
+<script>
+/* =====================================================================
+   DATA — multiple choice
+   ===================================================================== */
+const TOPICS = [
+  {id:"S1",   cls:"c-s1",  code:"S1",   name:"Models of the particulate nature of matter", sub:"States, the nuclear atom, electron configuration, the mole, ideal gases"},
+  {id:"S2.1", cls:"c-s21", code:"S2.1", name:"The ionic model", sub:"Ion formation, lattices, formulae, properties"},
+  {id:"S2.3", cls:"c-s23", code:"S2.3", name:"The metallic model", sub:"Delocalised electrons, bond strength, alloys"},
+  {id:"S3.1", cls:"c-s31", code:"S3.1", name:"The periodic table", sub:"Periodicity, radii, ionisation energy, oxides, group trends"},
+  {id:"R2.1", cls:"c-r21", code:"R2.1", name:"How much? The amount of chemical change", sub:"Stoichiometry, limiting reactant, yield, atom economy"}
+];
+const TAGCOLOR = {"S1":"#6d3bd6","S2.1":"#0091a8","S2.3":"#1c8a4e","S3.1":"#e0900d","R2.1":"#d8283c"};
+
+const MCQ = [
+/* ---------- S1 ---------- */
+{t:"S1",q:"Which change of state both releases energy to the surroundings and decreases the disorder of the particles?",o:["Melting","Sublimation","Deposition","Vaporisation"],a:2,
+ h:"Think about which direction takes particles from the most disordered state to the most ordered one.",
+ e:"Deposition is gas → solid. Attractive forces form, so energy is released (exothermic), and the particles go from a highly disordered gas to a fixed lattice, so disorder falls."},
+{t:"S1",q:"A pure liquid is heated steadily and its temperature stops rising while it boils. Why?",o:["The particles stop moving during boiling","Energy is used to overcome intermolecular forces rather than increase average kinetic energy","The thermometer cannot read above the boiling point","Heat is destroyed as the liquid turns to vapour"],a:1,
+ h:"Temperature is a measure of average kinetic energy.",
+ e:"During a phase change the energy supplied separates particles against intermolecular attractions (potential energy rises). Average kinetic energy — and so temperature — stays constant until the change is complete."},
+{t:"S1",q:"How many protons, neutrons and electrons are in one ⁵⁶Fe³⁺ ion?",o:["26 p, 30 n, 26 e","26 p, 30 n, 23 e","26 p, 26 n, 23 e","23 p, 33 n, 26 e"],a:1,
+ h:"The mass number counts protons plus neutrons; the 3+ charge tells you about electrons only.",
+ e:"Iron is element 26, so 26 protons. Neutrons = 56 − 26 = 30. A 3+ charge means three electrons have been lost: 26 − 3 = 23 electrons."},
+{t:"S1",q:"Boron exists as ¹⁰B (19.9%) and ¹¹B (80.1%). What is its relative atomic mass?",o:["10.2","10.5","10.8","11.0"],a:2,
+ h:"Weight each mass by its abundance, then add.",
+ e:"Ar = (0.199 × 10) + (0.801 × 11) = 1.99 + 8.81 = 10.80. The value sits closer to 11 because ¹¹B is far more abundant."},
+{t:"S1",q:"Which is the correct ground-state electron configuration of copper?",o:["[Ar] 3d⁹ 4s²","[Ar] 3d¹⁰ 4s¹","[Ar] 3d⁸ 4s²","[Ar] 4s² 4p⁹"],a:1,
+ h:"Copper is one of the two famous exceptions in period 4.",
+ e:"Copper promotes one 4s electron into 3d to gain a full d sub-level: [Ar] 3d¹⁰ 4s¹. Chromium does the same thing to reach a half-full set, [Ar] 3d⁵ 4s¹."},
+{t:"S1",q:"What is the full electron configuration of the Fe²⁺ ion?",o:["1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁴ 4s²","1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶","1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵ 4s¹","1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁸"],a:1,
+ h:"For transition metals, electrons do not leave in the order they arrived.",
+ e:"Neutral Fe is [Ar] 3d⁶ 4s². The 4s electrons are lost first because once 3d is occupied, 4s sits higher in energy. Fe²⁺ is therefore 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶."},
+{t:"S1",q:"In the hydrogen emission spectrum, what does the convergence limit of the Lyman series correspond to?",o:["The first ionisation energy of hydrogen","The bond enthalpy of H–H","The energy of the n = 2 level","The wavelength of visible red light"],a:0,
+ h:"Convergence means the energy levels have run together — the electron is about to leave.",
+ e:"The Lyman series involves transitions down to n = 1. At the convergence limit the electron is falling from n = ∞, so that energy equals the energy needed to remove the electron completely from the ground state — the first ionisation energy."},
+{t:"S1",q:"Which electron transition in a hydrogen atom emits the photon of lowest energy?",o:["n = 2 → n = 1","n = 3 → n = 2","n = 4 → n = 2","n = 4 → n = 3"],a:3,
+ h:"Energy levels get closer together as n increases.",
+ e:"Photon energy equals the gap between levels. Levels converge at high n, so n = 4 → 3 is the smallest gap of these, giving the lowest-energy (longest-wavelength) photon."},
+{t:"S1",q:"Successive ionisation energies of an element (kJ mol⁻¹) are 738, 1451, 7733, 10 540. Which group is it in?",o:["Group 1","Group 2","Group 13","Group 14"],a:1,
+ h:"Look for the place where the value suddenly jumps.",
+ e:"The huge jump comes after the second electron, so only two electrons are easy to remove. The third comes from an inner shell closer to the nucleus. Two valence electrons means group 2 — this data is magnesium."},
+{t:"S1",q:"How many hydrogen atoms are present in 0.250 mol of ethanol, C₂H₅OH?",o:["1.51 × 10²³","9.03 × 10²³","1.51 × 10²⁴","6.02 × 10²³"],a:1,
+ h:"Count every H in the formula first — there are six, not five.",
+ e:"C₂H₅OH contains 6 H per molecule. n(H) = 0.250 × 6 = 1.50 mol. N = 1.50 × 6.02 × 10²³ = 9.03 × 10²³ atoms."},
+{t:"S1",q:"A compound is 52.2% C, 13.0% H and 34.8% O by mass. What is its empirical formula?",o:["CH₃O","C₂H₆O","C₂H₅O","C₃H₈O"],a:1,
+ h:"Divide each percentage by the molar mass, then divide through by the smallest result.",
+ e:"C: 52.2/12.01 = 4.35; H: 13.0/1.01 = 12.9; O: 34.8/16.00 = 2.18. Dividing by 2.18 gives 2 : 5.9 : 1, so C₂H₆O."},
+{t:"S1",q:"How many moles of gas occupy 1.00 dm³ at STP (0 °C and 100 kPa)?",o:["0.0227","0.0441","1.00","22.7"],a:1,
+ h:"The IB data booklet gives the molar volume at STP as 22.7 dm³ mol⁻¹.",
+ e:"n = V / Vm = 1.00 / 22.7 = 0.0441 mol. Take care: 22.4 dm³ belongs to the older 101.3 kPa definition and is not the IB value."},
+{t:"S1",q:"A fixed mass of gas occupies 2.00 dm³ at 27 °C. At constant pressure the temperature is raised to 127 °C. What is the new volume?",o:["0.425 dm³","1.50 dm³","2.67 dm³","9.41 dm³"],a:2,
+ h:"Convert both temperatures to kelvin before doing anything else.",
+ e:"V₁/T₁ = V₂/T₂ with T in kelvin: 27 °C = 300 K, 127 °C = 400 K. V₂ = 2.00 × 400/300 = 2.67 dm³."},
+{t:"S1",q:"Which statement is NOT an assumption of the ideal gas model?",o:["The volume of the particles themselves is negligible","There are no forces of attraction between particles","Collisions between particles are perfectly elastic","All particles travel at the same speed"],a:3,
+ h:"One of these contradicts the Maxwell–Boltzmann distribution.",
+ e:"Ideal gas particles have a spread of speeds; only the average kinetic energy is fixed by temperature. The other three are genuine assumptions of the model."},
+{t:"S1",q:"Which solution contains the greatest concentration of chloride ions?",o:["0.10 mol dm⁻³ NaCl","0.10 mol dm⁻³ MgCl₂","0.05 mol dm⁻³ AlCl₃","0.10 mol dm⁻³ KCl"],a:1,
+ h:"Multiply the concentration by the number of chlorides in the formula.",
+ e:"NaCl and KCl give 0.10; AlCl₃ gives 3 × 0.05 = 0.15; MgCl₂ gives 2 × 0.10 = 0.20 mol dm⁻³, the highest."},
+{t:"S1",q:"Which technique best separates ethanol from a mixture of ethanol and water?",o:["Filtration","Fractional distillation","Paper chromatography","Decanting"],a:1,
+ h:"The two liquids are miscible but have different boiling points.",
+ e:"Ethanol (78 °C) and water (100 °C) are miscible, so filtering or decanting achieves nothing. A fractionating column gives repeated vaporisation and condensation, enriching the vapour in the more volatile ethanol."},
+
+/* ---------- S2.1 ---------- */
+{t:"S2.1",q:"What is the formula of aluminium sulfate?",o:["AlSO₄","Al₂SO₄","Al₂(SO₄)₃","Al₃(SO₄)₂"],a:2,
+ h:"Sulfate carries a 2− charge; aluminium forms 3+.",
+ e:"Balancing charges: two Al³⁺ (6+) with three SO₄²⁻ (6−) gives Al₂(SO₄)₃. The bracket is essential — it shows the subscript 3 applies to the whole sulfate ion."},
+{t:"S2.1",q:"Which compound has the highest melting point?",o:["NaCl","KCl","MgO","CaO"],a:2,
+ h:"Two factors matter: how big the charges are, and how close the ions can get.",
+ e:"MgO has 2+ and 2− ions, doubling the charge product compared with NaCl or KCl. Mg²⁺ is also smaller than Ca²⁺, so the ions sit closer and the electrostatic attraction is stronger than in CaO."},
+{t:"S2.1",q:"Molten sodium chloride conducts electricity but the solid does not. Why?",o:["Melting converts the ions into free electrons","In the solid the ions are fixed in the lattice; melting lets them move","Solid NaCl contains no charged particles","The melt contains sodium atoms rather than ions"],a:1,
+ h:"Conduction needs charge carriers that are free to move.",
+ e:"Ions exist in both states, but in the solid lattice they only vibrate about fixed positions. Melting overcomes the lattice and mobile ions can then migrate to the electrodes."},
+{t:"S2.1",q:"Which of these isoelectronic species has the largest radius?",o:["O²⁻","F⁻","Na⁺","Mg²⁺"],a:0,
+ h:"All four have ten electrons. The difference is the nuclear charge pulling on them.",
+ e:"With the same number of electrons, radius falls as nuclear charge rises. O²⁻ has only 8 protons holding 10 electrons, the weakest pull of the four, so it is the largest."},
+{t:"S2.1",q:"Why are ionic solids brittle and easily shattered?",o:["The ions are held by weak forces","A shifted layer brings like charges together and they repel","The lattice contains gaps that collapse","Ionic bonds break at low temperature"],a:1,
+ h:"Picture sliding one plane of the lattice by exactly one ion.",
+ e:"Displacing a layer aligns cations with cations and anions with anions. The strong repulsion splits the crystal along that plane — the same non-directional bonding that makes metals malleable makes ionic solids brittle."},
+{t:"S2.1",q:"Which pair of elements forms the compound with the most ionic character?",o:["C and O","Li and F","N and H","Mg and Cl"],a:1,
+ h:"Use the electronegativity difference from the data booklet.",
+ e:"Li (1.0) and F (4.0) differ by 3.0, the largest gap here, so the bonding is most ionic. C–O (1.0) and N–H (0.9) are polar covalent; Mg–Cl differs by about 1.8."},
+{t:"S2.1",q:"What is the formula of the compound formed between calcium and nitrogen?",o:["CaN","Ca₂N₃","Ca₃N₂","CaN₂"],a:2,
+ h:"Nitrogen gains three electrons to reach a noble gas configuration.",
+ e:"Ca²⁺ and N³⁻ combine so total charges cancel: three Ca²⁺ (6+) with two N³⁻ (6−) gives Ca₃N₂, calcium nitride."},
+{t:"S2.1",q:"What is the correct formula for ammonium phosphate?",o:["NH₄PO₄","(NH₄)₂PO₃","(NH₄)₃PO₄","NH₃(PO₄)₄"],a:2,
+ h:"Both ions here are polyatomic — one is 1+, the other 3−.",
+ e:"NH₄⁺ is 1+ and PO₄³⁻ is 3−, so three ammonium ions are needed per phosphate: (NH₄)₃PO₄."},
+
+/* ---------- S2.3 ---------- */
+{t:"S2.3",q:"Which metal has the strongest metallic bonding?",o:["Potassium","Sodium","Magnesium","Aluminium"],a:3,
+ h:"Compare the ionic charge and the number of electrons each atom releases.",
+ e:"Al forms Al³⁺ and releases three electrons per atom into the delocalised sea. The higher cation charge and greater electron density, combined with a small radius, give the strongest attraction — reflected in its high melting point."},
+{t:"S2.3",q:"Why can metals be hammered into sheets without shattering?",o:["Metallic bonds are weak and break easily","Layers of cations slide while the delocalised electrons keep holding them together","The atoms are joined by flexible covalent bonds","Metals contain empty spaces that absorb the force"],a:1,
+ h:"Metallic bonding has no fixed direction.",
+ e:"Because the electron sea is non-directional, cations can slide to new positions and the attraction is unchanged. Nothing brings like charges together, so the metal deforms rather than cracking."},
+{t:"S2.3",q:"Alloys such as bronze are usually harder than the pure metals they are made from because…",o:["alloying adds extra covalent bonds","differently sized cations disrupt the regular layers, making them harder to slide","alloys contain no delocalised electrons","alloys have a much higher ionic charge"],a:1,
+ h:"Think about what makes a pure metal malleable in the first place.",
+ e:"Pure metals deform because uniform cations sit in orderly layers that slip easily. A second metal introduces cations of a different size, disrupting the layers and blocking the slippage, so the alloy is harder."},
+{t:"S2.3",q:"Which statement best describes metallic bonding?",o:["Electrostatic attraction between a lattice of cations and delocalised electrons","Sharing of electron pairs between neighbouring atoms","Transfer of electrons from one atom to another","Attraction between temporary dipoles"],a:0,
+ h:"Identify the two things being attracted to one another.",
+ e:"A metallic bond is the electrostatic attraction between positive cations in a lattice and the sea of delocalised valence electrons that moves throughout the whole structure."},
+{t:"S2.3",q:"Transition metals such as tungsten have far higher melting points than group 1 metals mainly because…",o:["they have more neutrons","d electrons can also be delocalised, giving more electrons per cation","their cations carry a negative charge","they form giant covalent structures"],a:1,
+ h:"Which sub-levels can contribute electrons to the sea?",
+ e:"Transition metals delocalise 3d as well as 4s electrons, so more electrons are available per cation and the charge density of the lattice is much higher. Tungsten melts at 3422 °C; sodium melts at 98 °C."},
+{t:"S2.3",q:"Which substance conducts electricity as a solid AND when molten?",o:["NaCl","Mg","S₈","SiO₂"],a:1,
+ h:"Which one carries its charge with electrons rather than ions?",
+ e:"In magnesium the delocalised electrons are mobile in both states. NaCl only conducts once molten; S₈ and SiO₂ have no mobile charge carriers at all."},
+{t:"S2.3",q:"Melting points fall from Li to Cs down group 1. The best explanation is that…",o:["the cations get larger, so the attraction to the delocalised electrons weakens","the number of delocalised electrons per atom decreases","the metals become more covalent","nuclear charge decreases down the group"],a:0,
+ h:"Every group 1 atom contributes exactly one electron.",
+ e:"Each atom still releases one electron, but the cation radius grows down the group. The delocalised electrons are further from the nucleus and more shielded, so the electrostatic attraction weakens and less energy is needed to melt the metal."},
+
+/* ---------- S3.1 ---------- */
+{t:"S3.1",q:"Atomic radius decreases across period 3 from Na to Cl because…",o:["electrons are added to new shells further out","nuclear charge increases while shielding stays roughly constant","the atoms lose electrons across the period","repulsion between electrons increases sharply"],a:1,
+ h:"Ask what changes and what stays the same as you cross a period.",
+ e:"Each step adds one proton and one electron, but the electron enters the same outer shell, so shielding hardly changes. The growing nuclear charge pulls the outer electrons in more strongly and the radius contracts."},
+{t:"S3.1",q:"Which atom has the largest atomic radius?",o:["Na","Mg","K","Ca"],a:2,
+ h:"Combine the down-a-group trend with the across-a-period trend.",
+ e:"Potassium is furthest down and furthest left of these four. It has an extra occupied shell compared with Na and Mg, and a lower nuclear charge than Ca in the same period."},
+{t:"S3.1",q:"The first ionisation energy of aluminium is lower than that of magnesium because…",o:["Al has a smaller nuclear charge","the electron removed from Al comes from a higher-energy 3p orbital which is shielded by the 3s electrons","Al has fewer occupied shells","Al has a half-full p sub-level"],a:1,
+ h:"Compare the sub-level each element loses its electron from.",
+ e:"Mg loses a 3s electron; Al loses a 3p electron. The 3p is higher in energy and partly shielded by the filled 3s, so despite Al's greater nuclear charge the electron is easier to remove."},
+{t:"S3.1",q:"The first ionisation energy of sulfur is lower than that of phosphorus because…",o:["sulfur has fewer protons","the electron removed from sulfur is one of a pair in a 3p orbital and experiences repulsion","phosphorus has a full p sub-level","sulfur is a larger atom with more shells"],a:1,
+ h:"Draw the 3p orbital boxes for P and S.",
+ e:"P is 3p³ with three unpaired electrons. S is 3p⁴, so one orbital holds a pair. Repulsion between those paired electrons makes one easier to remove, producing the dip at sulfur."},
+{t:"S3.1",q:"Which oxide dissolves in water to give an acidic solution?",o:["Na₂O","MgO","Al₂O₃","P₄O₁₀"],a:3,
+ h:"Metal oxides tend to be basic; non-metal oxides tend to be acidic.",
+ e:"P₄O₁₀ + 6H₂O → 4H₃PO₄, a strongly acidic solution around pH 2. Na₂O and MgO give basic solutions and Al₂O₃ is amphoteric and essentially insoluble."},
+{t:"S3.1",q:"Aluminium oxide reacts with both hydrochloric acid and sodium hydroxide. This makes it…",o:["basic","acidic","amphoteric","neutral"],a:2,
+ h:"The prefix comes from the Greek for 'both'.",
+ e:"An amphoteric oxide reacts as a base with acids and as an acid with bases. Al₂O₃ sits at the crossover point in period 3 between the basic metal oxides and the acidic non-metal oxides."},
+{t:"S3.1",q:"Chlorine water is added to colourless potassium bromide solution. What is observed and why?",o:["No change, because Br₂ is a stronger oxidising agent","The solution turns orange as chlorine oxidises bromide to bromine","The solution turns purple as iodine forms","A white precipitate of KCl forms"],a:1,
+ h:"Oxidising power decreases down group 17.",
+ e:"Cl₂ + 2KBr → 2KCl + Br₂. Chlorine is the stronger oxidising agent, so it takes electrons from Br⁻ and the bromine produced colours the solution orange."},
+{t:"S3.1",q:"Which property increases going down group 17?",o:["Electronegativity","Melting point","Reactivity as an oxidising agent","First ionisation energy"],a:1,
+ h:"Three of these describe how tightly an atom holds or attracts electrons.",
+ e:"Melting and boiling points rise down group 17 because the molecules get larger, with more electrons and stronger London dispersion forces — fluorine is a gas, iodine a solid. Electronegativity, ionisation energy and oxidising power all decrease."},
+{t:"S3.1",q:"An element has the electron configuration [Ne] 3s² 3p⁴. Where is it in the periodic table?",o:["Period 3, group 16","Period 3, group 14","Period 4, group 16","Period 2, group 6"],a:0,
+ h:"The highest occupied shell gives the period; the outer electron count gives the group.",
+ e:"The outermost shell is n = 3, so period 3. It has 6 outer electrons (2 + 4), placing it in group 16. This is sulfur."},
+
+/* ---------- R2.1 ---------- */
+{t:"R2.1",q:"In the balanced equation 2C₄H₁₀ + xO₂ → 8CO₂ + 10H₂O, what is x?",o:["10","11","13","16"],a:2,
+ h:"Count the oxygen atoms on the product side first, then halve.",
+ e:"Products contain (8 × 2) + (10 × 1) = 26 O atoms. As O₂ supplies two atoms each, x = 26/2 = 13."},
+{t:"R2.1",q:"0.500 mol of Mg is burned with 0.400 mol of O₂ (2Mg + O₂ → 2MgO). Which is the limiting reactant?",o:["Mg","O₂","Neither — they are exactly stoichiometric","MgO"],a:0,
+ h:"Work out how much O₂ the magnesium actually needs.",
+ e:"0.500 mol Mg requires 0.250 mol O₂, and 0.400 mol is available. Oxygen is in excess by 0.150 mol, so magnesium limits the reaction and 0.500 mol MgO forms."},
+{t:"R2.1",q:"A reaction has a theoretical yield of 8.00 g but only 6.40 g is obtained. What is the percentage yield?",o:["64.0%","75.0%","80.0%","125%"],a:2,
+ h:"Percentage yield compares actual with theoretical, not the other way round.",
+ e:"(6.40 / 8.00) × 100 = 80.0%. Percentage yield cannot exceed 100% — a value above it means the product was still wet or impure."},
+{t:"R2.1",q:"For Fe₂O₃ + 3CO → 2Fe + 3CO₂, what is the atom economy for iron? (Mr: Fe₂O₃ 159.70, CO 28.01, Fe 55.85)",o:["23.0%","45.8%","54.2%","70.0%"],a:1,
+ h:"Divide the mass of the wanted product by the total mass of all reactants.",
+ e:"Mass of Fe = 2 × 55.85 = 111.7. Reactant mass = 159.70 + (3 × 28.01) = 243.73. Atom economy = 111.7/243.73 × 100 = 45.8%."},
+{t:"R2.1",q:"What volume of 0.0500 mol dm⁻³ H₂SO₄ exactly neutralises 25.0 cm³ of 0.100 mol dm⁻³ NaOH?",o:["12.5 cm³","25.0 cm³","50.0 cm³","100 cm³"],a:1,
+ h:"Sulfuric acid is diprotic — the mole ratio is not 1 : 1.",
+ e:"n(NaOH) = 0.0250 × 0.100 = 2.50 × 10⁻³ mol. The ratio is 2 NaOH : 1 H₂SO₄, so n(acid) = 1.25 × 10⁻³ mol. V = 1.25 × 10⁻³ / 0.0500 = 0.0250 dm³ = 25.0 cm³."},
+{t:"R2.1",q:"What mass of CO₂ forms on complete combustion of 1.00 g of methane? (M: CH₄ 16.05, CO₂ 44.01)",o:["0.365 g","1.00 g","2.74 g","4.40 g"],a:2,
+ h:"Go from mass to moles, apply the 1 : 1 ratio, then back to mass.",
+ e:"n(CH₄) = 1.00/16.05 = 0.0623 mol. CH₄ + 2O₂ → CO₂ + 2H₂O is 1 : 1, so n(CO₂) = 0.0623 mol. m = 0.0623 × 44.01 = 2.74 g."},
+{t:"R2.1",q:"0.100 mol of CaCO₃ is fully decomposed. What volume of CO₂ is collected at STP?",o:["1.00 dm³","2.27 dm³","22.7 dm³","0.227 dm³"],a:1,
+ h:"CaCO₃ → CaO + CO₂ is a 1 : 1 ratio.",
+ e:"n(CO₂) = 0.100 mol. V = n × Vm = 0.100 × 22.7 = 2.27 dm³ at STP."},
+{t:"R2.1",q:"Which statement about atom economy and percentage yield is correct?",o:["A reaction with 100% atom economy must give a 100% yield","A reaction with 100% atom economy can still give a low percentage yield","Percentage yield can exceed 100% if the reaction is efficient","Atom economy depends on how carefully the product is collected"],a:1,
+ h:"One is a property of the equation; the other is a property of the experiment.",
+ e:"Atom economy is calculated from the balanced equation and measures how much reactant mass ends up in the wanted product. Yield is experimental — losses on filtering, side reactions or an incomplete reaction can keep it low even in an addition reaction with 100% atom economy."},
+{t:"R2.1",q:"In a titration, 20.0 cm³ of HCl needs 15.0 cm³ of 0.200 mol dm⁻³ NaOH to reach the end point. What is the concentration of the acid?",o:["0.150 mol dm⁻³","0.200 mol dm⁻³","0.267 mol dm⁻³","0.300 mol dm⁻³"],a:0,
+ h:"HCl and NaOH react in a 1 : 1 ratio.",
+ e:"n(NaOH) = 0.0150 × 0.200 = 3.00 × 10⁻³ mol, so n(HCl) is the same. c = 3.00 × 10⁻³ / 0.0200 = 0.150 mol dm⁻³."},
+{t:"R2.1",q:"3.00 mol of H₂ reacts with 3.00 mol of N₂ (N₂ + 3H₂ → 2NH₃). What is the maximum amount of NH₃ formed?",o:["1.00 mol","2.00 mol","3.00 mol","6.00 mol"],a:1,
+ h:"Divide each amount by its coefficient to see which runs out first.",
+ e:"H₂: 3.00/3 = 1.00; N₂: 3.00/1 = 3.00. Hydrogen limits the reaction. It gives 3.00 × (2/3) = 2.00 mol NH₃, leaving 2.00 mol N₂ unreacted."}
+];
+
+/* =====================================================================
+   DATA — extended response
+   ===================================================================== */
+const EXT = [
+{id:"E1",t:"S1",title:"The isotope detective",marks:8,
+ stem:"Gallium is used in LEDs and semiconductors. Naturally occurring gallium is a mixture of two isotopes, ⁶⁹Ga (60.1%) and ⁷¹Ga (39.9%).",
+ parts:[
+  {q:"(a) Outline what is meant by the term <em>relative atomic mass</em>.",m:2,ms:["The weighted mean mass of the atoms of an element / taking abundances into account","Compared with 1/12 the mass of a carbon-12 atom (so it has no units)"]},
+  {q:"(b) Calculate the relative atomic mass of gallium, giving your answer to three significant figures.",m:2,ms:["Working shown: (0.601 × 69) + (0.399 × 71)","Ar = 69.8 (accept 69.80)"]},
+  {q:"(c) Deduce the full electron configuration of a gallium atom (Z = 31).",m:1,ms:["1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p¹"]},
+  {q:"(d) Explain why the lines in the hydrogen emission spectrum converge towards higher energy.",m:3,ms:["Lines are produced when electrons fall from higher to lower energy levels, emitting photons","Energy levels get closer together as n increases / converge at higher n","So the differences between successive levels get smaller, and the emitted photons become closer in energy → lines converge"]}
+ ]},
+{id:"E2",t:"S1",title:"Combustion analysis of an unknown hydrocarbon",marks:9,
+ stem:"A 0.500 g sample of a gaseous hydrocarbon X is burned completely in excess oxygen. The products are 1.53 g of CO₂ and 0.784 g of H₂O. In a separate experiment 0.250 g of X occupies 96.6 cm³ at STP (0 °C, 100 kPa).",
+ parts:[
+  {q:"(a) Determine the empirical formula of X.",m:4,ms:["n(CO₂) = 1.53/44.01 = 0.0348 mol, so n(C) = 0.0348 mol","n(H₂O) = 0.784/18.02 = 0.0435 mol, so n(H) = 0.0870 mol","Ratio C : H = 0.0348 : 0.0870 = 1 : 2.5","Empirical formula = C₂H₅"]},
+  {q:"(b) Use the gas data to calculate the molar mass of X.",m:2,ms:["n = 0.0966 dm³ / 22.7 dm³ mol⁻¹ = 4.26 × 10⁻³ mol","M = 0.250 / 4.26 × 10⁻³ = 58.7 g mol⁻¹ (accept 58–59)"]},
+  {q:"(c) Deduce the molecular formula of X.",m:1,ms:["Empirical mass 29.06, so 58.7/29.06 ≈ 2 → C₄H₁₀"]},
+  {q:"(d) Write the balanced equation for the complete combustion of X.",m:2,ms:["Correct formulae and products: C₄H₁₀ + O₂ → CO₂ + H₂O","Correctly balanced: 2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O"]}
+ ]},
+{id:"E3",t:"S2.1",title:"Ionic bonding under investigation",marks:10,
+ stem:"Magnesium oxide (melting point 2852 °C) and sodium chloride (melting point 801 °C) are both ionic compounds with a similar lattice arrangement.",
+ parts:[
+  {q:"(a) Describe, using equations, the formation of magnesium oxide from its atoms.",m:3,ms:["Mg → Mg²⁺ + 2e⁻ (loss of two electrons / oxidation)","O + 2e⁻ → O²⁻ (gain of two electrons / reduction)","Oppositely charged ions attract electrostatically to form a giant ionic lattice"]},
+  {q:"(b) Explain why magnesium oxide has a much higher melting point than sodium chloride.",m:3,ms:["MgO contains 2+ and 2− ions whereas NaCl contains 1+ and 1− ions","Mg²⁺ and O²⁻ are also smaller than Na⁺ and Cl⁻, so the internuclear distance is shorter","Greater charge and smaller radius → stronger electrostatic attraction, so more energy is required to break the lattice"]},
+  {q:"(c) Explain the difference in electrical conductivity between solid and molten sodium chloride.",m:2,ms:["Solid: ions are held in fixed positions in the lattice and cannot move, so it does not conduct","Molten: the lattice has broken down and the ions are mobile, so they can carry charge to the electrodes"]},
+  {q:"(d) Explain why ionic crystals are brittle.",m:2,ms:["A force displaces one layer of the lattice relative to another","Ions of like charge become aligned and repel, splitting the crystal"]}
+ ]},
+{id:"E4",t:"S2.3",title:"Metal mania",marks:9,
+ stem:"The melting points of the period 3 metals rise across the period: Na 98 °C, Mg 650 °C, Al 660 °C. Aluminium is rarely used pure — duralumin, an alloy with copper and magnesium, is used in aircraft.",
+ parts:[
+  {q:"(a) Describe the bonding present in a metal.",m:2,ms:["A lattice of positive metal cations","Surrounded by a sea of delocalised (valence) electrons, with electrostatic attraction between them"]},
+  {q:"(b) Explain the increase in melting point from sodium to aluminium.",m:3,ms:["The cation charge increases: Na⁺, Mg²⁺, Al³⁺","More delocalised electrons are released per atom (1, 2, 3) and the ionic radius decreases","The electrostatic attraction between cations and delocalised electrons is therefore stronger, requiring more energy to break"]},
+  {q:"(c) Explain why duralumin is harder than pure aluminium.",m:2,ms:["In a pure metal the identical cations are arranged in regular layers that can slide over each other","Atoms of a different size disrupt the regular layers, making it harder for them to slide, so the alloy is harder"]},
+  {q:"(d) Explain why metals are good conductors of both heat and electricity.",m:2,ms:["Delocalised electrons are free to move throughout the structure, carrying charge when a potential difference is applied","They also transfer kinetic energy rapidly through the lattice, conducting heat"]}
+ ]},
+{id:"E5",t:"S3.1",title:"Periodic patterns in period 3",marks:11,
+ stem:"Across period 3 the elements change from reactive metals to reactive non-metals, and their oxides change from basic to acidic.",
+ parts:[
+  {q:"(a) Explain the trend in atomic radius from Na to Cl.",m:2,ms:["Nuclear charge increases across the period while electrons are added to the same outer shell, so shielding is approximately constant","The increased attraction pulls the outer electrons closer, so atomic radius decreases"]},
+  {q:"(b) The first ionisation energy generally increases across period 3 but falls at Al and again at S. Explain the general trend and both anomalies.",m:4,ms:["General trend: increasing nuclear charge with similar shielding holds outer electrons more tightly, so more energy is needed to remove one","Al < Mg because the electron removed from Al is in a 3p orbital, which is higher in energy and shielded by the filled 3s sub-level","S < P because sulfur's 3p⁴ configuration has one pair of electrons in a single 3p orbital","Repulsion between that pair makes one electron easier to remove"]},
+  {q:"(c) Write equations for the reactions of Na₂O and P₄O₁₀ with water, and state the approximate pH of each solution.",m:3,ms:["Na₂O + H₂O → 2NaOH, pH about 13 (strongly basic)","P₄O₁₀ + 6H₂O → 4H₃PO₄, pH about 2 (acidic)","Correct link: metal oxides are basic, non-metal oxides are acidic"]},
+  {q:"(d) Explain why reactivity increases down group 1.",m:2,ms:["Atomic radius increases and shielding increases down the group","The outer electron is less strongly attracted, so first ionisation energy decreases and the electron is lost more readily"]}
+ ]},
+{id:"E6",t:"R2.1",title:"The aspirin yield problem",marks:11,
+ stem:"Aspirin is prepared by reacting salicylic acid with ethanoic anhydride:<br><br>C₇H₆O₃ + C₄H₆O₃ → C₉H₈O₄ + C₂H₄O₂<br><br>A student uses 5.00 g of salicylic acid and 5.00 cm³ of ethanoic anhydride (density 1.08 g cm⁻³) and obtains 4.80 g of dry aspirin.<br><br>M: salicylic acid 138.13, ethanoic anhydride 102.10, aspirin 180.17 g mol⁻¹",
+ parts:[
+  {q:"(a) Determine the limiting reactant, showing your working.",m:3,ms:["n(salicylic acid) = 5.00/138.13 = 0.0362 mol","m(anhydride) = 5.00 × 1.08 = 5.40 g, so n = 5.40/102.10 = 0.0529 mol","Ratio is 1 : 1, so salicylic acid (the smaller amount) is limiting"]},
+  {q:"(b) Calculate the theoretical yield of aspirin in grams.",m:2,ms:["n(aspirin) = n(salicylic acid) = 0.0362 mol","m = 0.0362 × 180.17 = 6.52 g"]},
+  {q:"(c) Calculate the percentage yield.",m:2,ms:["(4.80 / 6.52) × 100","= 73.6% (accept 73–74%)"]},
+  {q:"(d) Calculate the atom economy for the formation of aspirin.",m:2,ms:["180.17 / (138.13 + 102.10) × 100","= 75.0%"]},
+  {q:"(e) Suggest two reasons why the percentage yield is below 100%.",m:2,ms:["Product lost during transfer, filtration or recrystallisation / some remains dissolved in the solvent","The reaction may be incomplete or reversible, or side reactions such as hydrolysis of the anhydride occur"]}
+ ]},
+{id:"E7",t:"S2.1",title:"Four unknown solids",marks:10,synoptic:true,
+ stem:"Four solids labelled A–D were investigated. Use the data to answer the questions.<table><tr><th>Solid</th><th>Melting point / °C</th><th>Conducts as solid</th><th>Conducts when molten</th><th>Soluble in water</th></tr><tr><td>A</td><td>801</td><td>No</td><td>Yes</td><td>Yes</td></tr><tr><td>B</td><td>650</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>C</td><td>1610</td><td>No</td><td>No</td><td>No</td></tr><tr><td>D</td><td>113</td><td>No</td><td>No</td><td>No</td></tr></table>",
+ parts:[
+  {q:"(a) Deduce the type of structure and bonding in A, and justify your answer using two pieces of evidence.",m:3,ms:["A is ionic (giant ionic lattice)","High melting point shows strong electrostatic attraction throughout a giant structure","Non-conducting as a solid but conducting when molten shows ions fixed in a lattice that become mobile on melting"]},
+  {q:"(b) Deduce the type of structure and bonding in B, and justify your answer.",m:2,ms:["B is metallic (giant metallic lattice)","It conducts in both solid and molten states because delocalised electrons are mobile in both"]},
+  {q:"(c) Solids C and D are both non-conducting and insoluble. Explain the very large difference in their melting points.",m:3,ms:["C is giant covalent — strong covalent bonds extend throughout the structure and many must be broken to melt it","D is simple molecular — covalent bonds within the molecules but only weak intermolecular forces between them","Only the weak intermolecular forces are overcome on melting D, so much less energy is required"]},
+  {q:"(d) Predict, with a reason, whether solid B would be malleable.",m:2,ms:["Yes, it is malleable","Layers of cations can slide over one another while the non-directional attraction to the delocalised electrons is maintained"]}
+ ]}
+];
+
+const FACTS = [
+ "A mole of standard-sized marbles would cover the Earth to a depth of about 80 km. Avogadro's number is not a friendly quantity.",
+ "Helium was discovered in the Sun's emission spectrum in 1868, 27 years before anyone found it on Earth. Spectra really are element fingerprints.",
+ "Magnesium oxide melts at 2852 °C — hot enough that it lines industrial furnaces rather than melting inside them.",
+ "Caesium is so eager to lose its single outer electron that it reacts with ice at −116 °C.",
+ "Gallium melts at 29.8 °C, so a spoon made of it will collapse in a cup of tea. Metallic bonding is not always strong.",
+ "The Haber process has an atom economy of 100%, yet its yield in industry is only around 15% per pass. Two different questions, two different answers.",
+ "Fluorine is the most electronegative element and has never been persuaded to take a positive oxidation state.",
+ "Chlorine's relative atomic mass is 35.45 because roughly three quarters of chlorine atoms are ³⁵Cl and one quarter are ³⁷Cl."
+];
+
+const RANKS = [
+ {min:0,  z:"1", sym:"H",  m:"1.01",  title:"Hydrogen", line:"Simplest atom in the universe. Everything starts somewhere — go back over the explanations."},
+ {min:40, z:"6", sym:"C",  m:"12.01", title:"Carbon", line:"You form bonds in every direction. The framework is there; tighten the details."},
+ {min:60, z:"14",sym:"Si", m:"28.09", title:"Silicon", line:"Solid giant structure. Reliable work — the anomalies are where your marks are hiding."},
+ {min:75, z:"79",sym:"Au", m:"196.97",title:"Gold", line:"Unreactive under pressure and consistently valuable. Very strong round."},
+ {min:90, z:"102",sym:"No",m:"259",   title:"Nobelium", line:"Rare, hard to produce, and named after a prize. Outstanding."}
+];
+
+/* =====================================================================
+   ENGINE
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+let cfg = {topics:new Set(TOPICS.map(t=>t.id)), len:15, time:45, snd:true};
+let S = {};
+
+function show(id){ $$(".screen").forEach(s=>s.classList.remove("on")); $("#"+id).classList.add("on"); window.scrollTo({top:0,behavior:"instant"}); }
+
+/* ---- sound ---- */
+let actx=null;
+function beep(freq,dur,type="sine",vol=0.06){
+  if(!cfg.snd) return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(), g=actx.createGain();
+    o.type=type; o.frequency.value=freq; o.connect(g); g.connect(actx.destination);
+    g.gain.setValueAtTime(vol,actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001,actx.currentTime+dur);
+    o.start(); o.stop(actx.currentTime+dur);
+  }catch(e){}
+}
+const sndRight = ()=>{beep(660,.12);setTimeout(()=>beep(880,.18),90);};
+const sndWrong = ()=>beep(150,.28,"square",.05);
+const sndTick  = ()=>beep(1100,.04,"triangle",.03);
+
+/* ---- confetti (spectral colours) ---- */
+const cvs=$("#confetti"), ctx=cvs.getContext("2d");
+let parts=[], raf=null;
+function sizeCanvas(){cvs.width=innerWidth;cvs.height=innerHeight;}
+sizeCanvas(); addEventListener("resize",sizeCanvas);
+function burst(n=40){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cols=["#6d3bd6","#0091a8","#1c8a4e","#e0900d","#d8283c","#3b5bd6"];
+  for(let i=0;i<n;i++) parts.push({
+    x:innerWidth/2+(Math.random()-.5)*220, y:innerHeight*0.42,
+    vx:(Math.random()-.5)*9, vy:-Math.random()*11-3,
+    w:3+Math.random()*4, h:8+Math.random()*10,
+    r:Math.random()*6, vr:(Math.random()-.5)*.4,
+    c:cols[i%cols.length], life:80+Math.random()*40
+  });
+  if(!raf) raf=requestAnimationFrame(tick);
+}
+function tick(){
+  ctx.clearRect(0,0,cvs.width,cvs.height);
+  parts=parts.filter(p=>p.life-->0);
+  parts.forEach(p=>{
+    p.vy+=0.35; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr;
+    ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r);
+    ctx.fillStyle=p.c; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
+  });
+  if(parts.length) raf=requestAnimationFrame(tick);
+  else {raf=null; ctx.clearRect(0,0,cvs.width,cvs.height);}
+}
+function toast(msg){
+  const t=document.createElement("div"); t.className="toast"; t.textContent=msg;
+  document.body.appendChild(t); setTimeout(()=>t.remove(),1900);
+}
+
+/* ---- home wiring ---- */
+$("#topicGrid").innerHTML = TOPICS.map(t=>`
+  <div class="topic">
+    <input type="checkbox" id="tp-${t.id}" value="${t.id}" checked>
+    <label for="tp-${t.id}">
+      <span class="code ${t.cls}">${t.code}</span>
+      <span class="name">${t.name}</span>
+      <span class="n">${t.sub}</span>
+    </label>
+  </div>`).join("");
+$("#topicGrid").addEventListener("change",e=>{
+  const v=e.target.value;
+  e.target.checked ? cfg.topics.add(v) : cfg.topics.delete(v);
+  $("#startBtn").disabled = cfg.topics.size===0;
+});
+function pillGroup(sel,key,cast){
+  $(sel).addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    [...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed","false"));
+    b.setAttribute("aria-pressed","true");
+    cfg[key]=cast(b.dataset[key==="len"?"len":key==="time"?"time":"snd"]);
+  });
+}
+pillGroup("#lenSet","len",v=>+v);
+pillGroup("#timeSet","time",v=>+v);
+pillGroup("#soundSet","snd",v=>v==="1");
+
+$("#startBtn").onclick = startQuiz;
+$("#againBtn").onclick = ()=>show("screen-home");
+$("#toExtBtn").onclick = ()=>{buildExtList();show("screen-ext");};
+$("#extFromResult").onclick = ()=>{buildExtList();show("screen-ext");};
+$("#extHome").onclick = ()=>show("screen-home");
+$("#quitBtn").onclick = ()=>{clearInterval(S.timerId); finish();};
+
+/* ---- quiz ---- */
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(){
+  const pool = MCQ.filter(q=>cfg.topics.has(q.t));
+  const qs = shuffle(pool).slice(0, Math.min(cfg.len, pool.length)).map(q=>{
+    const order = shuffle(q.o.map((txt,i)=>({txt,i})));
+    return {...q, order, ai: order.findIndex(x=>x.i===q.a)};
+  });
+  S = {qs, i:0, score:0, streak:0, best:0, lives:3, log:[], hintsUsed:0, fast:0, locked:false, timerId:null, left:0};
+  $("#spectro").innerHTML = qs.map(()=>'<span class="line"></span>').join("");
+  show("screen-quiz");
+  render();
+}
+
+function render(){
+  const q=S.qs[S.i];
+  S.locked=false;
+  $("#hudScore").textContent=S.score;
+  $("#hudStreak").textContent=S.streak+"×";
+  $("#hudQ").textContent=(S.i+1)+"/"+S.qs.length;
+  $("#hudLives").textContent="🧪".repeat(S.lives)+"·".repeat(3-S.lives);
+  $$("#spectro .line").forEach((l,k)=>l.classList.toggle("now",k===S.i));
+  const tag=$("#qTag"); tag.textContent=q.t; tag.style.background=TAGCOLOR[q.t];
+  $("#qText").innerHTML=q.q;
+  $("#hintSlot").innerHTML=""; $("#fbSlot").innerHTML="";
+  $("#lifelineRow").style.display="flex";
+  $("#hintBtn").disabled=false; $("#fiftyBtn").disabled=false;
+
+  // chem fact every 5th question
+  $("#factSlot").innerHTML = (S.i>0 && S.i%5===0)
+    ? `<div class="factbox"><b>While you catch your breath</b>${FACTS[(S.i/5|0)%FACTS.length]}</div>` : "";
+
+  $("#answers").innerHTML = q.order.map((o,k)=>
+    `<button class="ans" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${o.txt}</span></button>`).join("");
+  $$("#answers .ans").forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+
+  clearInterval(S.timerId);
+  if(cfg.time>0){
+    S.left=cfg.time; $("#qTimer").style.display="";
+    updTimer();
+    S.timerId=setInterval(()=>{
+      S.left--; updTimer();
+      if(S.left<=5 && S.left>0) sndTick();
+      if(S.left<=0){clearInterval(S.timerId); answer(-1);}
+    },1000);
+  } else { $("#qTimer").style.display="none"; }
+}
+function updTimer(){
+  const t=$("#qTimer"); t.textContent=S.left+"s"; t.classList.toggle("low",S.left<=10);
+}
+
+function answer(k){
+  if(S.locked) return; S.locked=true;
+  clearInterval(S.timerId);
+  const q=S.qs[S.i], ok = k===q.ai;
+  const btns=$$("#answers .ans");
+  btns.forEach(b=>{b.disabled=true;});
+  btns[q.ai].classList.add("right");
+  if(k>=0 && !ok) btns[k].classList.add("wrong");
+
+  let gained=0;
+  if(ok){
+    S.streak++; S.best=Math.max(S.best,S.streak);
+    const mult=Math.min(1+Math.floor((S.streak-1)/2)*0.5, 3);
+    const speed = cfg.time>0 ? Math.round(S.left/cfg.time*40) : 0;
+    if(cfg.time>0 && S.left > cfg.time*0.6) S.fast++;
+    gained=Math.round((100+speed)*mult);
+    S.score+=gained;
+    $$("#spectro .line")[S.i].classList.add("hit");
+    sndRight(); if(S.streak>=3) burst(S.streak>=6?70:36);
+    if(S.streak===3) toast("Chain reaction — 3 in a row, 2× multiplier");
+    if(S.streak===6) toast("Six straight. Multiplier capped at 3×");
+  } else {
+    S.streak=0; S.lives--;
+    $$("#spectro .line")[S.i].classList.add("miss");
+    sndWrong();
+  }
+  $("#hudScore").textContent=S.score;
+  $("#hudStreak").textContent=S.streak+"×";
+  $("#hudLives").textContent="🧪".repeat(Math.max(S.lives,0))+"·".repeat(3-Math.max(S.lives,0));
+  $("#lifelineRow").style.display="none";
+
+  const verdict = ok ? (gained>150?"Correct — and quick.":"Correct.")
+                     : (k===-1 ? "Time is up." : "Not this one.");
+  $("#fbSlot").innerHTML = `
+    <div class="feedback ${ok?"ok":"no"}">
+      <div class="verdict">${verdict}${ok?` <span class="mono" style="font-size:14px;color:var(--ink-soft)">+${gained}</span>`:""}</div>
+      <p>${ok?"":`<strong>${"ABCD"[q.ai]}. ${q.order[q.ai].txt}</strong><br>`}${q.e}</p>
+      <div class="btn-row noprint"><button class="btn" id="nextBtn">${S.i+1>=S.qs.length||S.lives<=0?"See results":"Next question"}</button></div>
+    </div>`;
+  S.log.push({q:q.q, correct:ok, given:k===-1?"No answer (timed out)":q.order[k].txt, right:q.order[q.ai].txt, e:q.e, t:q.t});
+  $("#nextBtn").onclick=next;
+  $("#nextBtn").focus();
+}
+function next(){
+  if(S.lives<=0){ toast("All three flasks broken"); return finish(); }
+  S.i++;
+  if(S.i>=S.qs.length) return finish();
+  render();
+}
+
+document.addEventListener("keydown",e=>{
+  if(!$("#screen-quiz").classList.contains("on")) return;
+  if(e.key==="Enter" && S.locked){ const b=$("#nextBtn"); if(b) b.click(); return; }
+  const map={"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3};
+  const k=map[e.key.toLowerCase()];
+  if(k!==undefined && !S.locked){ const b=$$("#answers .ans")[k]; if(b && !b.classList.contains("gone")) b.click(); }
+});
+
+$("#hintBtn").onclick=()=>{
+  if(S.locked) return;
+  S.score=Math.max(0,S.score-30); S.hintsUsed++;
+  $("#hudScore").textContent=S.score;
+  $("#hintSlot").innerHTML=`<div class="hintbox"><strong>Hint.</strong> ${S.qs[S.i].h}</div>`;
+  $("#hintBtn").disabled=true; beep(520,.1);
+};
+$("#fiftyBtn").onclick=()=>{
+  if(S.locked) return;
+  S.score=Math.max(0,S.score-50);
+  $("#hudScore").textContent=S.score;
+  const q=S.qs[S.i];
+  const wrong=shuffle([0,1,2,3].filter(k=>k!==q.ai)).slice(0,2);
+  $$("#answers .ans").forEach((b,k)=>{ if(wrong.includes(k)){b.classList.add("gone");b.disabled=true;} });
+  $("#fiftyBtn").disabled=true; beep(400,.12,"triangle");
+};
+
+/* ---- results ---- */
+function finish(){
+  clearInterval(S.timerId);
+  const total=S.log.length, right=S.log.filter(l=>l.correct).length;
+  const pct = total? Math.round(right/total*100) : 0;
+  const r=[...RANKS].reverse().find(x=>pct>=x.min);
+  $("#rankSym").innerHTML=`<small>${r.z}</small>${r.sym}<em>${r.m}</em>`;
+  $("#rankTitle").textContent=r.title;
+  $("#rankLine").innerHTML=`<strong>${right} of ${total} correct — ${pct}%</strong> · ${S.score} points<br><span class="muted">${r.line}</span>`;
+
+  const badges=[];
+  if(S.best>=5) badges.push("🔥 Chain reaction — "+S.best+" in a row");
+  if(S.hintsUsed===0 && total>=5) badges.push("🧠 No hints taken");
+  if(pct===100 && total>=8) badges.push("💎 Flawless lattice");
+  if(S.lives===3 && total>=8) badges.push("🧪 All flasks intact");
+  if(S.fast>=5) badges.push("⚡ Fast rate constant");
+  if(S.score>=2000) badges.push("🏅 Two thousand club");
+  if(!badges.length) badges.push("📓 Round complete — review below");
+  $("#badgeSlot").innerHTML=badges.map(b=>`<span class="badge">${b}</span>`).join("");
+
+  $("#reviewSlot").innerHTML=S.log.map((l,i)=>`
+    <div class="rv ${l.correct?"ok":""}">
+      <div class="q">${i+1}. ${l.q} <span class="mono" style="color:var(--ink-soft);font-size:12px">${l.t}</span></div>
+      <div class="a">Your answer: ${l.given}${l.correct?"":` · Correct: <strong>${l.right}</strong>`}</div>
+      <div class="a">${l.e}</div>
+    </div>`).join("");
+  if(pct>=75) burst(90);
+  show("screen-result");
+}
+
+/* ---- extended response ---- */
+function buildExtList(){
+  $("#extList").innerHTML = EXT.map(q=>`
+    <button class="eq-item" data-id="${q.id}">
+      <span>
+        <span class="tag" style="background:${TAGCOLOR[q.t]};margin-right:8px">${q.t}</span>
+        <span class="t">${q.title}</span>
+      </span>
+      <span class="m">[${q.marks}]</span>
+    </button>`).join("");
+  $$("#extList .eq-item").forEach(b=>b.onclick=()=>openExt(b.dataset.id));
+  $("#extBody").innerHTML="";
+}
+
+function openExt(id){
+  const q=EXT.find(x=>x.id===id);
+  $("#extBody").innerHTML=`
+    <div class="card" id="extCard">
+      <div class="qhead">
+        <h2>${q.title}</h2>
+        <span class="tag" style="background:${TAGCOLOR[q.t]}">${q.t} · ${q.marks} marks</span>
+      </div>
+      <div class="stem">${q.stem}</div>
+      ${q.parts.map((p,pi)=>`
+        <div class="part">
+          <div class="part-q"><span>${p.q}</span><span class="mk">[${p.m}]</span></div>
+          <textarea placeholder="Write your answer here…" aria-label="Answer for part ${pi+1}"></textarea>
+          <div class="btn-row noprint"><button class="btn btn-ghost" data-ms="${pi}">Open mark scheme</button></div>
+          <div id="ms-${pi}"></div>
+        </div>`).join("")}
+      <div class="btn-row noprint">
+        <button class="btn" id="scoreAll">Total my marks</button>
+        <button class="btn btn-ghost" id="printQ">Print as a worksheet</button>
+        <button class="btn btn-ghost" id="backList">Choose another question</button>
+      </div>
+      <div id="totalSlot"></div>
+    </div>`;
+  $$('#extCard [data-ms]').forEach(b=>b.onclick=()=>{
+    const pi=+b.dataset.ms, p=q.parts[pi];
+    $("#ms-"+pi).innerHTML=`
+      <div class="ms">
+        <h4>Mark scheme — tick each point you actually made</h4>
+        ${p.ms.map((m,mi)=>`<label><input type="checkbox" data-p="${pi}" data-v="1"><span>${m}</span></label>`).join("")}
+        <div class="tally" id="tally-${pi}">0 / ${p.m}</div>
+      </div>`;
+    $$(`#ms-${pi} input`).forEach(c=>c.onchange=()=>{
+      const got=$$(`#ms-${pi} input:checked`).length;
+      const awarded=Math.min(got,p.m);
+      $("#tally-"+pi).textContent=`${awarded} / ${p.m}`;
+      if(awarded===p.m){beep(700,.12);}
+    });
+    b.disabled=true;
+  });
+  $("#scoreAll").onclick=()=>{
+    let got=0, out=0, opened=0;
+    q.parts.forEach((p,pi)=>{
+      const box=$("#ms-"+pi);
+      out+=p.m;
+      if(box && box.innerHTML){opened++; got+=Math.min($$(`#ms-${pi} input:checked`).length,p.m);}
+    });
+    if(!opened){ toast("Open at least one mark scheme first"); return; }
+    const pct=Math.round(got/out*100);
+    const band = pct>=85?"That is a top-band answer.":pct>=65?"Solid. Chase the marks you missed — they are usually the explanation, not the fact."
+      :pct>=40?"The chemistry is there but the explanations are thin. Say why, not just what."
+      :"Rewrite this one after reading the mark scheme in full.";
+    $("#totalSlot").innerHTML=`<div class="feedback ${pct>=65?"ok":"no"}"><div class="verdict">${got} / ${out} marks — ${pct}%</div><p>${band}</p></div>`;
+    if(pct>=85) burst(60);
+  };
+  $("#printQ").onclick=()=>window.print();
+  $("#backList").onclick=()=>{$("#extBody").innerHTML="";window.scrollTo({top:0,behavior:"smooth"});};
+  $("#extCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+buildExtList();
+</script>
+</body>
+</html>
